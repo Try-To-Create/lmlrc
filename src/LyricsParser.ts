@@ -107,13 +107,13 @@ export default abstract class LyricsParser<TYPE extends string> {
   get(name: 'noteRules'): RegExp[]
   get(name: 'infoRules'): LyricsInfoRule[]
   get(name: 'type' | 'state' | 'error' | 'text' | 'info' | 'extraInfo' | 'noteRules' | 'infoRules') {
-    if (name == 'error') {
+    if (name === 'error') {
       return this[name].message
     }
-    if (name == 'noteRules') {
+    if (name === 'noteRules') {
       return this.rules.note
     }
-    if (name == 'infoRules') {
+    if (name === 'infoRules') {
       return this.rules.info
     }
     return this[name]
@@ -147,7 +147,7 @@ export default abstract class LyricsParser<TYPE extends string> {
   protected addInfoRule({ name, regexp, method }: LyricsInfoRule): void {
     if (!method) {
       method = (matched) => {
-        if (name == 'offset') {
+        if (name === 'offset') {
           return + matched[1]
         }
         return matched[1]
@@ -196,7 +196,7 @@ export default abstract class LyricsParser<TYPE extends string> {
   protected removeBlankLines(lines: string[] | LyricLine[]) {
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i]
-      const text: string = typeof line == 'string' ? line : line.text || ''
+      const text: string = typeof line === 'string' ? line : line.text || ''
       if (!text.trim()) {
         lines.splice(i--, 1)
       }
@@ -364,7 +364,7 @@ export default abstract class LyricsParser<TYPE extends string> {
         difference.end = endDifference
         state.translation = text
         state.line = line
-      } else if (startDifference == difference.start && endDifference < difference.end) {
+      } else if (startDifference === difference.start && endDifference < difference.end) {
         difference.end = endDifference
         state.translation = text
         state.line = line

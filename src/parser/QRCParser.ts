@@ -49,7 +49,7 @@ export default class QRCParser extends LyricsParser<QRCType> {
   }
 
   protected readPreprocess(text: string): string[] {
-    if (this.type == 'xml') {
+    if (this.type === 'xml') {
       const textMatched = text.match(/LyricContent="([^"]*)"/)
       const translationMatched = text.match(/TranslationContent="([^"]*)"/)
       if (textMatched) {
@@ -105,7 +105,7 @@ export default class QRCParser extends LyricsParser<QRCType> {
       offset,
       lines
     } = info
-    if (this.type == 'xml') {
+    if (this.type === 'xml') {
       const info: LyricInfo = {
         title, artist, album,
         author, translationAuthor,

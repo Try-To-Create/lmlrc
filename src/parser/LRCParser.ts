@@ -36,7 +36,7 @@ export default class LRCParser extends LyricsParser<LRCType> {
           let start: number = 0
           start += +minutes * 60 * 1000
           start += +seconds * 1000
-          start += +milliseconds * (milliseconds.length == 2 ? 10 : 1)
+          start += +milliseconds * (milliseconds.length === 2 ? 10 : 1)
           // Get lyric lines info.
           const lines: LyricInfo['lines'] = info.lines || []
           // Add line end time for previous line.
@@ -83,7 +83,7 @@ export default class LRCParser extends LyricsParser<LRCType> {
     const seconds = this.padStartInt(time / 1000 % 60, 2)
     let milliseconds = this.padStartInt(time % 1000, 3)
     // Reduce length.
-    if (milliseconds[2] == '0') {
+    if (milliseconds[2] === '0') {
       milliseconds = milliseconds.substring(0, 2)
     }
     return `[${minutes}:${seconds}\.${milliseconds}]`

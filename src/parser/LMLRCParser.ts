@@ -48,10 +48,10 @@ export default class LMLRCParser extends LyricsParser<LMLRCType> {
             // Add line start time for present line.
             line.start = +start
             // Add line end time for previous line.
-            if (lastLine && lastLine.end == null) {
+            if (lastLine && lastLine.end === undefined) {
               lastLine.end = +start
             }
-          } else if (lastLine && lastLine.end != null) {
+          } else if (lastLine && lastLine.end !== undefined) {
             // Add line start time for present line from last line.
             line.start = lastLine.end
           } else {
@@ -129,7 +129,7 @@ export default class LMLRCParser extends LyricsParser<LMLRCType> {
   }
 
   protected readPreprocess(text: string): string[] {
-    if (this.type == 'json') {
+    if (this.type === 'json') {
       Object.assign(this.info, JSON.parse(text))
       text = ''
     }
@@ -141,7 +141,7 @@ export default class LMLRCParser extends LyricsParser<LMLRCType> {
     // Lyric line duration. Default to 1000.
     const duration = end ? end - start : 1000
     // Omit the start time.
-    if ((!previousLine && !start) || (previousLine && previousLine.end == start)) {
+    if ((!previousLine && !start) || (previousLine && previousLine.end === start)) {
       return `[${duration}]`
     } else {
       return `[${start},${duration}]`
@@ -149,7 +149,7 @@ export default class LMLRCParser extends LyricsParser<LMLRCType> {
   }
 
   protected compile(info: LyricInfo): void {
-    if (this.type == 'text') {
+    if (this.type === 'text') {
       const { title, artist, album,
         author, translationAuthor,
         version, translationVersion,
@@ -200,7 +200,7 @@ export default class LMLRCParser extends LyricsParser<LMLRCType> {
               const { length } = font
               // Lyric font duration. Default to 1000.
               const duration: number = font.duration || (nextFont && nextFont.start ? nextFont.start - fontStart : 1000)
-              if ((!index && fontStart - start) || (index && fontStart != (previousFont.start || 0) + (previousFont.duration || 0))) {
+              if ((!index && fontStart - start) || (index && fontStart !== (previousFont.start || 0) + (previousFont.duration || 0))) {
                 this.writeText(`${fontStart - start}+`)
               }
               this.writeText(duration.toString())
@@ -215,7 +215,7 @@ export default class LMLRCParser extends LyricsParser<LMLRCType> {
           }
         })
       }
-    } else if (this.type == 'json') {
+    } else if (this.type === 'json') {
       this.text = JSON.stringify(this.info)
     }
   }
