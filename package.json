@@ -9,12 +9,17 @@
     "lyric",
     "parser",
     "lyric-parser",
-    "lmusic"
+    "lmusic",
+    "lmlrc"
   ],
   "author": {
     "name": "PlayDrinkEatCode",
     "email": "zdj@djweb.site",
     "url": "https://www.djweb.site"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Try-To-Create/lmlrc.git"
   },
   "license": "MIT",
   "scripts": {
