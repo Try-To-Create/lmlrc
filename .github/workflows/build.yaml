@@ -35,5 +35,5 @@ jobs:
           git checkout --orphan dist
           git add .
           git commit -m "build"
-          git remote add origin https://PlayDrinkEatCode:${{ secrets.GITHUB_TOKEN }}@github.com/Try-To-Create/lmlrc.git
+          git remote add origin https://PlayDrinkEatCode:${{ secrets.GITHUB_TOKEN }}@github.com/PlayDrinkEatCode/lmlrc.git
           git push -f origin dist

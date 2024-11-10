@@ -1,11 +1,11 @@
-import LMLRC from 'https://cdn.statically.io/gh/Try-To-Create/lmlrc/dist/index.js'
+import LMLRC from 'https://cdn.statically.io/gh/PlayDrinkEatCode/lmlrc/dist/index.js'
 
 // Obtain parser classes.
 const { LRCParser, NRCParser, QRCParser, LMLRCParser } = LMLRC
 
 // Get text and translation.
-const text = await fetch('https://cdn.statically.io/gh/Try-To-Create/lmlrc/main/lyrics/磨瀬_初音未来 (初音ミク) - icicles._text.lmlrc').then((response) => response.text())
-const translation = await fetch('https://cdn.statically.io/gh/Try-To-Create/lmlrc/main/lyrics/磨瀬_初音未来 (初音ミク) - icicles._translation.lmlrc').then((response) => response.text())
+const text = await fetch('https://cdn.statically.io/gh/PlayDrinkEatCode/lmlrc/main/lyrics/磨瀬_初音未来 (初音ミク) - icicles._text.lmlrc').then((response) => response.text())
+const translation = await fetch('https://cdn.statically.io/gh/PlayDrinkEatCode/lmlrc/main/lyrics/磨瀬_初音未来 (初音ミク) - icicles._translation.lmlrc').then((response) => response.text())
 
 // Define parsers.
 const lrcParser = new LRCParser

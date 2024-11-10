@@ -1,5 +1,5 @@
 {
-  "name": "@trytocreate/lmlrc",
+  "name": "lmlrc",
   "version": "1.0.0",
   "private": false,
   "description": "A lyric parser for LMusic.",
@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Try-To-Create/lmlrc.git"
+    "url": "git+https://github.com/PlayDrinkEatCode/lmlrc.git"
   },
   "license": "MIT",
   "scripts": {
