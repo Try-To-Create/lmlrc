@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+  pull_request:
+    branches:
+      - main
+
 permissions:
   contents: write
 
@@ -18,22 +22,23 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         
-      - name: Install Node.js
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+          run_install: true
+
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: pnpm
       
       - name: Build
         run: npm run build
       
-      - name: Push to dist branch
-        run: |
-          cd ./dist
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config --global user.name "github-actions[bot]"
-          git init .
-          git checkout --orphan dist
-          git add .
-          git commit -m "build"
-          git remote add origin https://PlayDrinkEatCode:${{ secrets.GITHUB_TOKEN }}@github.com/PlayDrinkEatCode/lmlrc.git
-          git push -f origin dist
+      - name: Deploy
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: dist
+          folder: dist

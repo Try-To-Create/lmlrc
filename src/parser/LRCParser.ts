@@ -1,10 +1,10 @@
-import LyricsParser, { type LyricInfo, type LyricsInfoRule } from '../LyricsParser.js'
+import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './'
 
 // LRC (LMLRC enhanced) format lyric type.
 export type LRCType = 'text'
 
 // LRC (LMLRC enhanced) format lyric parser.
-export default class LRCParser extends LyricsParser<LRCType> {
+export class LRCParser extends LyricsParser<LRCType> {
   readonly version: string = '1.0.0'
 
   readonly author: string = 'PlayDrinkEatCode'

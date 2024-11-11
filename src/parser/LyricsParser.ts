@@ -61,7 +61,7 @@ export interface LyricsRules {
 }
 
 // Abstract class for lyrics parsers.
-export default abstract class LyricsParser<TYPE extends string> {
+export abstract class LyricsParser<TYPE extends string> {
   // Lyrics parser version.
   abstract readonly version: string
 

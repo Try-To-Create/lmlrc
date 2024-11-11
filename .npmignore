@@ -1,5 +1,6 @@
+.github
+examples
+lyrics
+src
+rollup.config.js
 tsconfig.json
-.github/
-src/
-lyrics/
-examples/

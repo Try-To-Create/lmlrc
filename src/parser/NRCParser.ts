@@ -1,5 +1,4 @@
-import LyricsParser, { type LyricInfo, type LyricsInfoRule } from '../LyricsParser.js'
-import LRCParser from './LRCParser.js'
+import { LyricsParser, LRCParser, type LyricInfo, type LyricsInfoRule } from './'
 
 // NRC (LMLRC enhanced) format lyric parser.
 export type NRCType = 'json'
@@ -59,7 +58,7 @@ interface NRCInfo {
 }
 
 // NRC (LMLRC enhanced) format lyric parser.
-export default class NRCParser extends LyricsParser<NRCType> {
+export class NRCParser extends LyricsParser<NRCType> {
   readonly version: string = '1.0.0'
 
   readonly author: string = 'PlayDrinkEatCode'

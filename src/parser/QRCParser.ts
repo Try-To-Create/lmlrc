@@ -1,11 +1,10 @@
-import LyricsParser, { type LyricFont, type LyricLine, type LyricInfo, type LyricsInfoRule } from '../LyricsParser.js'
-import LRCParser from './LRCParser.js'
+import { LyricsParser, LRCParser, type LyricFont, type LyricLine, type LyricInfo, type LyricsInfoRule } from './'
 
 // QRC (LMLRC enhanced) format lyric parser.
 export type QRCType = 'xml' | 'text'
 
 // QRC (LMLRC enhanced) format lyric parser.
-export default class QRCParser extends LyricsParser<QRCType> {
+export class QRCParser extends LyricsParser<QRCType> {
   readonly version: string = '1.0.0'
 
   readonly author: string = 'PlayDrinkEatCode'
