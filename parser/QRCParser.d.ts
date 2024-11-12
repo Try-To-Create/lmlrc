@@ -1,4 +1,4 @@
-import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './';
+import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './LyricsParser';
 export type QRCType = 'xml' | 'text';
 export declare class QRCParser extends LyricsParser<QRCType> {
     readonly version: string;

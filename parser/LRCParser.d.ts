@@ -1,4 +1,4 @@
-import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './';
+import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './LyricsParser';
 export type LRCType = 'text';
 export declare class LRCParser extends LyricsParser<LRCType> {
     readonly version: string;

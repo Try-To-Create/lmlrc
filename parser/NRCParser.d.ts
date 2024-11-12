@@ -1,4 +1,4 @@
-import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './';
+import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './LyricsParser';
 export type NRCType = 'json';
 export declare class NRCParser extends LyricsParser<NRCType> {
     readonly version: string;
