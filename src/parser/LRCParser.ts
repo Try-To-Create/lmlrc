@@ -1,4 +1,4 @@
-import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './'
+import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './LyricsParser'
 
 // LRC (LMLRC enhanced) format lyric type.
 export type LRCType = 'text'

@@ -1,4 +1,5 @@
-import { LyricsParser, LRCParser, type LyricFont, type LyricLine, type LyricInfo, type LyricsInfoRule } from './'
+import { LyricsParser, type LyricFont, type LyricLine, type LyricInfo, type LyricsInfoRule } from './LyricsParser'
+import { LRCParser } from './LRCParser'
 
 // LMLRC format lyric type.
 export type LMLRCType = 'text' | 'json'
