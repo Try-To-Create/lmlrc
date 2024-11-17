@@ -1,6 +1,5 @@
 import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './LyricsParser'
 
-// LRC (LMLRC enhanced) format lyric type.
 export type LRCType = 'text'
 
 // LRC (LMLRC enhanced) format lyric parser.
@@ -32,18 +31,14 @@ export class LRCParser extends LyricsParser<LRCType> {
         regexp: /^\[(\d+):(\d+).(\d+)\]/,
         method(matched, info) {
           const [, minutes, seconds, milliseconds] = matched
-          // Line start time.
           let start: number = 0
           start += +minutes * 60 * 1000
           start += +seconds * 1000
           start += +milliseconds * (milliseconds.length === 2 ? 10 : 1)
-          // Get lyric lines info.
           const lines: LyricInfo['lines'] = info.lines || []
-          // Add line end time for previous line.
           if (lines.length) {
             lines[lines.length - 1].end = start
           }
-          // Add line start time for present line.
           lines.push({ start })
           return lines
         }
@@ -77,12 +72,10 @@ export class LRCParser extends LyricsParser<LRCType> {
     ]
   }
 
-  // Get line time string.
   protected getTimeString(time: number): string {
     const minutes = this.padStartInt(time / 1000 / 60, 2)
     const seconds = this.padStartInt(time / 1000 % 60, 2)
     let milliseconds = this.padStartInt(time % 1000, 3)
-    // Reduce length.
     if (milliseconds[2] === '0') {
       milliseconds = milliseconds.substring(0, 2)
     }

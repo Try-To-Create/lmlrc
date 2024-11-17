@@ -1,7 +1,6 @@
 import { LyricsParser, type LyricInfo, type LyricsInfoRule } from './LyricsParser'
 import { LRCParser } from './LRCParser'
 
-// NRC (LMLRC enhanced) format lyric parser.
 export type NRCType = 'json'
 
 // NRC (LMLRC enhanced) format info (old version).
@@ -28,11 +27,8 @@ interface NRCInfo {
 interface NRCInfo {
   // Request status code?
   code?: number
-  // Default to false?
   canUploadLyric?: boolean
-  // Default to false?
   canUploadTranslation?: boolean
-  // Default to false?
   askForTranslation?: boolean
   // Always is false in LMLRC.
   noLyric?: false
@@ -113,7 +109,6 @@ export class NRCParser extends LyricsParser<NRCType> {
     }
   }
 
-  // Compile to json format.
   protected complieToJSON(text: string, translation?: string): string {
     const { info } = this
     const { author, version,

@@ -1,11 +1,9 @@
-// Lyric font.
 export interface LyricFont {
   start?: number
   duration?: number
   length: number
 }
 
-// Lyric line.
 export interface LyricLine {
   start?: number
   end?: number
@@ -14,7 +12,6 @@ export interface LyricLine {
   fonts?: LyricFont[]
 }
 
-// Lyric info.
 export interface LyricInfo {
   title?: string
   artist?: string
@@ -27,12 +24,10 @@ export interface LyricInfo {
   lines?: LyricLine[]
 }
 
-// Lyric extra info.
 export interface LyricExtraInfo {
   [key: string]: string | number | boolean | LyricInfo
 }
 
-// Constructor options for lyrics parsers.
 export interface LyricsParserOptions<TYPE> {
   type?: TYPE
   text?: string
@@ -40,64 +35,49 @@ export interface LyricsParserOptions<TYPE> {
   extraInfo?: LyricExtraInfo
 }
 
-// Lyrics parser status code.
 export enum LyricsParserState {
   Created,
   GettedText,
   GettedInfo
 }
 
-// Lyrics info read rule.
 export interface LyricsInfoRule {
   name: keyof LyricInfo
   regexp: RegExp
   method?: (matched: RegExpMatchArray, info: LyricInfo) => any
 }
 
-// Lyrics read rules.
 export interface LyricsRules {
   note: RegExp[],
   info: LyricsInfoRule[]
 }
 
-// Abstract class for lyrics parsers.
 export abstract class LyricsParser<TYPE extends string> {
-  // Lyrics parser version.
   abstract readonly version: string
 
-  // Lyrics parser author.
   abstract readonly author: string
 
-  // Lyrics parser process type.
   protected abstract type: TYPE
 
-  // Lyrics parser status code. Default to LyricsParserState.Created.
   protected state: LyricsParserState = LyricsParserState.Created
 
-  // Lyrics parser error. Default to a new Error with message of ''.
   protected error: Error = new Error
 
-  // Lyric text. Default to ''.
   protected text: string = ''
 
-  // Lyric info. Default to {}.
   protected info: LyricInfo = {}
 
-  // Lyric extra info. Default is {}.
   protected extraInfo: LyricExtraInfo = {}
 
-  // Lyrics read rules.
   protected rules: LyricsRules = {
     note: [],
     info: []
   }
 
-  // Set error message for lyrics parser.
   protected setError(error: string): void {
     this.error.message = error
   }
 
-  // Getter for lyrics parser.
   get(name: 'type'): TYPE
   get(name: 'state'): LyricsParserState
   get(name: 'error'): string
@@ -119,7 +99,6 @@ export abstract class LyricsParser<TYPE extends string> {
     return this[name]
   }
 
-  // Setter for lyrics parser.
   set(name: 'type', value: TYPE): void
   set(name: 'text', value: string): void
   set(name: 'info', value: LyricInfo): void
@@ -143,7 +122,6 @@ export abstract class LyricsParser<TYPE extends string> {
     }
   }
 
-  // Add info read rule for lyrics parser.
   protected addInfoRule({ name, regexp, method }: LyricsInfoRule): void {
     if (!method) {
       method = (matched) => {
@@ -156,13 +134,10 @@ export abstract class LyricsParser<TYPE extends string> {
     this.rules.info.push({ name, regexp, method })
   }
 
-  // Set note read rules for lyrics parser.
   protected abstract setNoteRules(): RegExp[]
 
-  // Set info read rules for lyrics parser.
   protected abstract setInfoRules(): LyricsInfoRule[]
 
-  // Add read rules for lyrics parser.
   protected addRules(): void {
     this.rules.note = this.setNoteRules()
     const infoRules: LyricsInfoRule[] = this.setInfoRules()
@@ -171,13 +146,11 @@ export abstract class LyricsParser<TYPE extends string> {
     }
   }
 
-  // Initialization for read.
   protected readInit(): void {
     this.info = {}
     this.extraInfo = {}
   }
 
-  // Remove all notes by note read rules.
   protected removeNotes(text: string): string {
     for (const regexp of this.rules.note) {
       const matched = text.match(regexp)
@@ -190,7 +163,6 @@ export abstract class LyricsParser<TYPE extends string> {
     return text
   }
 
-  // Remove blank lyric lines.
   protected removeBlankLines(lines: string[]): void
   protected removeBlankLines(lines: LyricLine[]): void
   protected removeBlankLines(lines: string[] | LyricLine[]) {
@@ -203,7 +175,6 @@ export abstract class LyricsParser<TYPE extends string> {
     }
   }
 
-  // Split lyric text to lines.
   protected splitToLines(text: string): string[] {
     const lines = text.split('\n')
     lines.forEach((value, index) => {
@@ -213,13 +184,11 @@ export abstract class LyricsParser<TYPE extends string> {
     return lines
   }
 
-  // Preprocess for read.
   protected readPreprocess(text: string): string[] {
     text = this.removeNotes(text)
     return this.splitToLines(text)
   }
 
-  // Read lyric text line by info read rules.
   protected readLine(line: string): void {
     for (const rule of this.rules.info) {
       const { name, regexp, method } = rule
@@ -233,7 +202,6 @@ export abstract class LyricsParser<TYPE extends string> {
     }
   }
 
-  // Post process for read.
   protected readPostProcess(): void {
     const { lines } = this.info
     if (lines) {
@@ -241,7 +209,6 @@ export abstract class LyricsParser<TYPE extends string> {
     }
   }
 
-  // Read process.
   protected readProcess(): void {
     this.readInit()
     const lines: string[] = this.readPreprocess(this.text)
@@ -252,7 +219,6 @@ export abstract class LyricsParser<TYPE extends string> {
     this.state = LyricsParserState.GettedInfo
   }
 
-  // Read lyric text to get lyric info.
   read(): LyricInfo {
     switch (this.state) {
       case LyricsParserState.Created:
@@ -265,37 +231,31 @@ export abstract class LyricsParser<TYPE extends string> {
     return this.info
   }
 
-  // Initialization for write.
   protected writeInit(): void {
     this.text = ''
   }
 
-  // Preprocess for write.
   protected writePreprocess(info: LyricInfo): void {
     if (info.lines) {
       this.removeBlankLines(info.lines)
     }
   }
 
-  // Write text to lyric text.
   protected writeText(text: string): void {
     this.text += text
   }
 
-  // Add line feed.
   protected addLineFeed(): void {
     if (this.text) {
       this.writeText('\n')
     }
   }
 
-  // Write text with line breaks to lyric text.
   protected writeLine(text: string): void {
     this.addLineFeed()
     this.writeText(text)
   }
 
-  // Pad string to start to target length.
   protected padStart(text: string, targetLength: number, padString: string): string {
     while (text.length < targetLength) {
       const missingLength = targetLength - text.length
@@ -305,7 +265,6 @@ export abstract class LyricsParser<TYPE extends string> {
     return text
   }
 
-  // Pad string to a int number start to get a string with target length.
   protected padStartInt(number: number, length: number): string {
     let numberString = number.toString()
     number = parseInt(numberString)
@@ -314,10 +273,8 @@ export abstract class LyricsParser<TYPE extends string> {
     return numberString
   }
 
-  // Write lyric text.
   protected abstract compile(info: LyricInfo): void
 
-  // Write process.
   protected writeProcess() {
     this.writeInit()
     this.writePreprocess(this.info)
@@ -325,7 +282,6 @@ export abstract class LyricsParser<TYPE extends string> {
     this.state = LyricsParserState.GettedText
   }
 
-  // Read lyric info to get lyric text.
   write(): string {
     switch (this.state) {
       case LyricsParserState.Created:
@@ -338,7 +294,6 @@ export abstract class LyricsParser<TYPE extends string> {
     return this.text
   }
 
-  // Add translation to info.
   protected addTranslationToinfo({ start, end, text }: LyricLine) {
     const state: {
       difference: {
@@ -376,7 +331,6 @@ export abstract class LyricsParser<TYPE extends string> {
     }
   }
 
-  // Bind translation.
   bindTranslation({ author, version, lines }: LyricInfo = {}) {
     const { info } = this
     if (author) {

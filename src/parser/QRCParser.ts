@@ -1,7 +1,6 @@
 import { LyricsParser, type LyricFont, type LyricLine, type LyricInfo, type LyricsInfoRule } from './LyricsParser'
 import { LRCParser } from './LRCParser'
 
-// QRC (LMLRC enhanced) format lyric parser.
 export type QRCType = 'xml' | 'text'
 
 // QRC (LMLRC enhanced) format lyric parser.
@@ -23,9 +22,7 @@ export class QRCParser extends LyricsParser<QRCType> {
       regexp: /^\[(\d+),(\d+)\](.*)$/,
       method(matched, info) {
         const [, start, duration, text] = matched
-        // Get lyric lines info.
         const lines: LyricInfo['lines'] = info.lines || []
-        // Present line. 
         const line: LyricLine = {}
         line.start = +start
         line.end = +start + +duration
@@ -78,7 +75,6 @@ export class QRCParser extends LyricsParser<QRCType> {
     }
   }
 
-  // Compile to xml format.
   protected compileToXML(text: string, translation?: string): void {
     this.text = ''
     this.writeLine(`<?xml version="1.0" encoding="utf-8"?>`)
@@ -119,7 +115,6 @@ export class QRCParser extends LyricsParser<QRCType> {
         lines.forEach((line, index) => {
           const start: number = line.start || (index ? lines[index - 1].end || lines[index - 1].start || 0 : 0)
           const end: number | undefined = line.end || (index < lines.length - 1 ? lines[index + 1].start : undefined)
-          // Lyric line duration. Default to 1000.
           const duration = end ? end - start : 1000
           const { text, translation, fonts } = line
           if (text) {
@@ -127,10 +122,8 @@ export class QRCParser extends LyricsParser<QRCType> {
             if (fonts) {
               let startIndex: number = 0
               fonts.forEach((font, index) => {
-                // Lyric font start. Default to lyric line start.
                 const fontStart: number = font.start || (index ? fonts[index - 1].start! + fonts[index - 1].duration! : start)
                 const nextFont = fonts[index + 1]
-                // Lyric font duration. Default to 1000.
                 const fontDuration: number = font.duration || (nextFont && nextFont.start ? nextFont.start - fontStart : 1000)
                 this.writeText(`${text.substring(startIndex, startIndex + font.length)}(${fontStart},${fontDuration})`)
                 startIndex += font.length

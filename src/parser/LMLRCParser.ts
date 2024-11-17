@@ -1,7 +1,6 @@
 import { LyricsParser, type LyricFont, type LyricLine, type LyricInfo, type LyricsInfoRule } from './LyricsParser'
 import { LRCParser } from './LRCParser'
 
-// LMLRC format lyric type.
 export type LMLRCType = 'text' | 'json'
 
 // LMLRC format lyric parser.
@@ -35,30 +34,21 @@ export class LMLRCParser extends LyricsParser<LMLRCType> {
         name: 'lines',
         regexp: /^\[(?:(\d+),)?(\d+)?\]/,
         method(matched, info) {
-          // Line start time.
           const start = matched[1]
-          // Line duration time.
           const duration = matched[2]
-          // Get lyric lines info.
           const lines: LyricInfo['lines'] = info.lines || []
-          // Present line. 
           const line: LyricLine = {}
           const lastLine: LyricLine | null = lines.length ? lines[lines.length - 1] : null
           if (start) {
-            // Add line start time for present line.
             line.start = +start
-            // Add line end time for previous line.
             if (lastLine && lastLine.end === undefined) {
               lastLine.end = +start
             }
           } else if (lastLine && lastLine.end !== undefined) {
-            // Add line start time for present line from last line.
             line.start = lastLine.end
           } else {
-            // Assume it is the first line. Default is 0.
             line.start = 0
           }
-          // Add line end time for present line.
           if (duration && line.start !== undefined) {
             line.end = line.start + +duration
           }
@@ -106,7 +96,6 @@ export class LMLRCParser extends LyricsParser<LMLRCType> {
             if (lines && lines.length) {
               const line = lines[lines.length - 1]
               const fonts: LyricFont[] = line.fonts = line.fonts || []
-              // Present font.
               const font: LyricFont = { length: +(length || 1) }
               const lastFont = fonts.length ? fonts[fonts.length - 1] : null
               if (start) {
@@ -136,9 +125,7 @@ export class LMLRCParser extends LyricsParser<LMLRCType> {
     return super.readPreprocess(text)
   }
 
-  // Get line time string.
   protected getTimeString(start: number, end?: number, previousLine?: LyricLine): string {
-    // Lyric line duration. Default to 1000.
     const duration = end ? end - start : 1000
     // Omit the start time.
     if ((!previousLine && !start) || (previousLine && previousLine.end === start)) {
@@ -198,7 +185,6 @@ export class LMLRCParser extends LyricsParser<LMLRCType> {
               const previousFont = fonts[index - 1]
               const nextFont = fonts[index + 1]
               const { length } = font
-              // Lyric font duration. Default to 1000.
               const duration: number = font.duration || (nextFont && nextFont.start ? nextFont.start - fontStart : 1000)
               if ((!index && fontStart - start) || (index && fontStart !== (previousFont.start || 0) + (previousFont.duration || 0))) {
                 this.writeText(`${fontStart - start}+`)
