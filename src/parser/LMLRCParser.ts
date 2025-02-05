@@ -59,7 +59,7 @@ export class LMLRCParser extends LyricsParser<LMLRCType> {
             line.start = 0
           }
           // Add line end time for present line.
-          if (duration && line.start) {
+          if (duration && line.start !== undefined) {
             line.end = line.start + +duration
           }
           lines.push(line)
