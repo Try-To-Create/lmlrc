@@ -23,6 +23,7 @@ describe('package surface', () => {
     expect(packageJson.version).toBe('2.0.0')
     expect(packageJson.unpkg).toBe('./dist/index.js')
     expect(packageJson.jsdelivr).toBe('./dist/index.js')
+    expect(packageJson.repository.url).toBe('git+https://github.com/Try-To-Create/lmlrc.git')
     expect(packageJson.exports['.'].import).toBe('./dist/index.js')
     expect(packageJson.exports['.'].types).toBe('./dist/index.d.ts')
   })
