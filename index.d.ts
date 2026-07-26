@@ -1,2 +1,3 @@
-export * from './parser';
-export * as default from './parser';
+export * from './lyrics';
+export * from './codecs';
+//# sourceMappingURL=index.d.ts.map
