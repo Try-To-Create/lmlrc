@@ -42,6 +42,9 @@
     "type": "git",
     "url": "git+https://github.com/Try-To-Create/lmlrc.git"
   },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
   "license": "MIT",
   "scripts": {
     "build": "rollup -c",
