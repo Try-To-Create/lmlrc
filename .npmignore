@@ -1,6 +1,4 @@
 .github
-examples
-lyrics
 src
 rollup.config.js
 tsconfig.json
