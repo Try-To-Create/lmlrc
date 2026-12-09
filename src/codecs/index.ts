@@ -4,6 +4,7 @@ export { lrcCodec } from './lrc'
 export { lmlrcCodec } from './lmlrc'
 export { nrcCodec } from './nrc'
 export { qrcCodec } from './qrc'
+export type { QrcEncryptedParseOptions } from './qrc'
 
 import { lrcCodec } from './lrc'
 import { lmlrcCodec } from './lmlrc'

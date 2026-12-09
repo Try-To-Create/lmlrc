@@ -20,7 +20,7 @@ describe('package surface', () => {
 
   it('declares the ESM entrypoint and v2 version', () => {
     const packageJson = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'))
-    expect(packageJson.version).toBe('2.0.0')
+    expect(packageJson.version).toBe('2.0.1')
     expect(packageJson.unpkg).toBe('./dist/index.js')
     expect(packageJson.jsdelivr).toBe('./dist/index.js')
     expect(packageJson.repository.url).toBe('git+https://github.com/Try-To-Create/lmlrc.git')

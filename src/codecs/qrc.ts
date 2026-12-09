@@ -7,11 +7,16 @@ import { bindTranslation } from '../lyrics/translation'
 import { validateLyricInfo } from '../lyrics/validation'
 import type { LyricsCodec } from './types'
 import { formatLrcTimestamp } from './internal/lrc-timestamp'
+import { decryptQrc } from './internal/qrc-encrypted'
 import { isCommentOrBlank, sourceLines } from './internal/text'
 import { parseLrc } from './lrc'
 
 export interface QrcParseOptions {
   translationToleranceMs?: number
+}
+
+export interface QrcEncryptedParseOptions extends QrcParseOptions {
+  decryptionKey?: Uint8Array
 }
 
 export interface QrcStringifyOptions {
@@ -96,7 +101,7 @@ function lyricNode(document: any): any {
   return document?.QrcInfos?.LyricInfo?.Lyric_1
 }
 
-function parseQrc(text: string, options: QrcParseOptions = {}): LyricInfo {
+function parseQrcXml(text: string, options: QrcParseOptions = {}): LyricInfo {
   let validation: ReturnType<typeof SyntaxValidator.validate>
   try {
     validation = SyntaxValidator.validate(text, {
@@ -220,8 +225,48 @@ function stringifyQrc(info: Readonly<LyricInfo>, options: QrcStringifyOptions = 
   return builder.build(document).trimEnd()
 }
 
-export const qrcCodec: LyricsCodec<QrcParseOptions, QrcStringifyOptions, 'qrc'> = {
+function escapeEncryptedLyricQuotes(xml: string): string {
+  // QQ Music can write a timed double quote directly in the LyricContent attribute.
+  return xml.replace(
+    /(<Lyric_1\b[^>]*?\bLyricContent\s*=\s*")([\s\S]*?)"(?=\s*(?:TranslationContent\s*=|\/?>))/,
+    (_attribute: string, opening: string, content: string) => {
+      const escaped = content.replace(/^\s*\[\d+,\d+\].*$/gm, (line) =>
+        line.replace(/"(?=\(\d+,\d+\))/g, '&quot;')
+      )
+      return opening + escaped + '"'
+    }
+  )
+}
+
+async function parseEncryptedQrc(
+  source: string | Uint8Array,
+  options: QrcEncryptedParseOptions = {}
+): Promise<LyricInfo> {
+  const xml = await decryptQrc(source, options.decryptionKey)
+  return parseQrcXml(escapeEncryptedLyricQuotes(xml), options)
+}
+
+type QrcEncryptedInputOptions = QrcEncryptedParseOptions & { encrypted: true }
+type QrcPlainInputOptions = QrcParseOptions & { encrypted?: false }
+
+function parseQrc(source: string | Uint8Array, options: QrcEncryptedInputOptions): Promise<LyricInfo>
+function parseQrc(source: Uint8Array, options?: QrcEncryptedParseOptions): Promise<LyricInfo>
+function parseQrc(source: string, options?: QrcPlainInputOptions): LyricInfo
+function parseQrc(
+  source: string | Uint8Array,
+  options: QrcEncryptedParseOptions & { encrypted?: boolean } = {}
+): LyricInfo | Promise<LyricInfo> {
+  if (typeof source !== 'string' || options.encrypted) {
+    return parseEncryptedQrc(source, options)
+  }
+  return parseQrcXml(source, options)
+}
+
+export const qrcCodec = {
   format: 'qrc',
   parse: parseQrc,
+  parseEncrypted: parseEncryptedQrc,
   stringify: stringifyQrc
+} satisfies LyricsCodec<QrcParseOptions, QrcStringifyOptions, 'qrc'> & {
+  parseEncrypted: typeof parseEncryptedQrc
 }
